@@ -29,9 +29,6 @@ Each datasource requires its own set of beans to maintain complete isolation:
 #### DB2 Configuration (`Db2DataSourceConfiguration`)
 Same structure as DB1, with all beans marked `@Primary` since Spring Data JDBC auto-configuration expects primary beans.
 
-#### Base Configuration (`JdbcBaseConfiguration`)
-Extends `AbstractJdbcConfiguration` and overrides `jdbcMappingContext()` to delegate to `db2MappingContext`, preventing conflicts with Spring's auto-configured beans.
-
 ### Repository Configuration
 
 Each datasource has its own repository configuration:
@@ -40,7 +37,8 @@ Each datasource has its own repository configuration:
 ```java
 @EnableJdbcRepositories(
     basePackages = "com.sparrowlogic.springdatajdbcmultipledatasources.db1.repository",
-    jdbcOperationsRef = "db1NamedParameterJdbcOps"
+    jdbcAggregateOperationsRef = "db1NamedParameterJdbcOps",
+    transactionManagerRef = "db1TxManager"
 )
 ```
 
@@ -48,7 +46,8 @@ Each datasource has its own repository configuration:
 ```java
 @EnableJdbcRepositories(
     basePackages = "com.sparrowlogic.springdatajdbcmultipledatasources.db2.repository",
-    jdbcOperationsRef = "db2NamedParameterJdbcOps"
+    jdbcAggregateOperationsRef = "db2NamedParameterJdbcOps",
+    transactionManagerRef = "db2TxManager"
 )
 ```
 
@@ -180,7 +179,7 @@ spring:
 
 1. **Complete Isolation**: Each datasource needs its own DataSource, TransactionManager, JdbcOperations, MappingContext, Converter, Dialect, and DataAccessStrategy.
 
-2. **Repository Separation**: Use `@EnableJdbcRepositories` with distinct `basePackages` and `jdbcOperationsRef` for each datasource.
+2. **Repository Separation**: Use `@EnableJdbcRepositories` with distinct `basePackages`, `jdbcAggregateOperationsRef`, and `transactionManagerRef` for each datasource.
 
 3. **Primary Beans**: Mark one set of beans as `@Primary` to satisfy Spring Data JDBC's auto-configuration expectations.
 
