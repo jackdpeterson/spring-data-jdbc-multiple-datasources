@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS second;
+GRANT ALL PRIVILEGES ON second.* TO 'db2user'@'%';
+USE second;

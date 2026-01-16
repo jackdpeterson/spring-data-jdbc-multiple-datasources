@@ -1,0 +1,16 @@
+spring:
+  flyway:
+    enabled: true
+  data:
+    jdbc:
+      repositories:
+        enabled: false
+  datasource:
+    db1:
+      url: jdbc:mysql://localhost:33060/first
+      username: db1user
+      password: password
+    db2:
+      url: jdbc:mysql://localhost:33061/second
+      username: db2user
+      password: password
